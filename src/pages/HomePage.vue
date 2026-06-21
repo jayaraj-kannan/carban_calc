@@ -21,16 +21,12 @@
     </v-app-bar>
 
     <v-container class="pt-6 px-4" max-width="700">
-       <!-- Awareness Tips -->
+      <!-- Awareness Tips -->
       <div>
         <div class="text-body-1 font-semibold mb-3">💡 Eco Tips</div>
         <div class="tip-carousel-container" style="min-height: 110px; position: relative;">
           <transition name="fade" mode="out-in">
-            <v-card
-              :key="currentTipIndex"
-              class="tip-card rounded-2xl pa-4"
-              variant="flat"
-            >
+            <v-card :key="currentTipIndex" class="tip-card rounded-2xl mb-4 pa-4" variant="flat">
               <div class="text-h6 mb-2 text-center">{{ ecoTips[currentTipIndex].emoji }}</div>
               <div class="text-body-2 font-semibold mb-1 text-center">{{ ecoTips[currentTipIndex].title }}</div>
               <div class="text-caption opacity-60 text-center">{{ ecoTips[currentTipIndex].text }}</div>
@@ -51,27 +47,9 @@
 
       <!-- Quick Stats -->
       <div class="grid grid-cols-3 gap-3 mb-4">
-        <StatCard
-          icon="mdi-calendar-today"
-          label="Today"
-          :value="todayTotal"
-          suffix="kg"
-          color="#10B981"
-        />
-        <StatCard
-          icon="mdi-chart-line"
-          label="Weekly Avg"
-          :value="weeklyAvg"
-          suffix="kg"
-          color="#3B82F6"
-        />
-        <StatCard
-          icon="mdi-trophy-outline"
-          label="Best Day"
-          :value="bestDayValue"
-          suffix="kg"
-          color="#F59E0B"
-        />
+        <StatCard icon="mdi-calendar-today" label="Today" :value="todayTotal" suffix="kg" color="#10B981" />
+        <StatCard icon="mdi-chart-line" label="Weekly Avg" :value="weeklyAvg" suffix="kg" color="#3B82F6" />
+        <StatCard icon="mdi-trophy-outline" label="Best Day" :value="bestDayValue" suffix="kg" color="#F59E0B" />
       </div>
 
 
@@ -99,17 +77,11 @@
             <Doughnut :data="doughnutChartData" :options="doughnutChartOptions" />
           </div>
           <div class="w-100 px-2">
-            <div
-              v-for="cat in categoryBreakdown"
-              :key="cat.category"
+            <div v-for="cat in categoryBreakdown" :key="cat.category"
               class="d-flex align-center justify-space-between mb-2 pb-2"
-              style="border-bottom: 1px dashed rgba(16, 185, 129, 0.1);"
-            >
+              style="border-bottom: 1px dashed rgba(16, 185, 129, 0.1);">
               <div class="d-flex align-center gap-2">
-                <div
-                  class="rounded-circle"
-                  :style="{ width: '10px', height: '10px', background: cat.color }"
-                />
+                <div class="rounded-circle" :style="{ width: '10px', height: '10px', background: cat.color }" />
                 <span class="text-caption">{{ cat.category }}</span>
               </div>
               <span class="text-caption font-semibold">{{ cat.total.toFixed(1) }} kg</span>
@@ -122,14 +94,10 @@
         </div>
       </v-card>
 
-     
+
 
       <!-- Quick Add CTA -->
-      <v-card
-        class="cta-card rounded-3xl pa-4 mb-4 cursor-pointer"
-        variant="flat"
-        @click="router.push('/tracker')"
-      >
+      <v-card class="cta-card rounded-3xl pa-4 mb-4 cursor-pointer" variant="flat" @click="router.push('/tracker')">
         <div class="d-flex align-center gap-3">
           <v-avatar size="48" class="cta-avatar">
             <v-icon color="white" size="24">mdi-plus</v-icon>
@@ -196,8 +164,8 @@ const weeklyChartData = computed(() => ({
     data: weeklyData.value.map(d => d.total),
     backgroundColor: weeklyData.value.map(d =>
       d.total > 15 ? 'rgba(239, 68, 68, 0.7)' :
-      d.total > 8 ? 'rgba(245, 158, 11, 0.7)' :
-      'rgba(16, 185, 129, 0.7)'
+        d.total > 8 ? 'rgba(245, 158, 11, 0.7)' :
+          'rgba(16, 185, 129, 0.7)'
     ),
     borderRadius: 8,
     borderSkipped: false,

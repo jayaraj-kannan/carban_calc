@@ -40,7 +40,7 @@ describe('Chat Store', () => {
 
   it('can open, close, and toggle chat', () => {
     const store = useChatStore()
-    
+
     // Toggle to open
     store.toggleChat()
     expect(store.isOpen).toBe(true)
@@ -54,7 +54,7 @@ describe('Chat Store', () => {
     expect(store.isOpen).toBe(true)
     expect(store.messages.length).toBe(1)
     expect(store.messages[0].role).toBe('ai')
-    expect(store.messages[0].text).toContain('carban Calc')
+    expect(store.messages[0].text).toContain('carbon Calc')
 
     // Close chat
     store.closeChat()
@@ -65,7 +65,7 @@ describe('Chat Store', () => {
     const store = useChatStore()
     store.openChat()
     expect(store.messages.length).toBe(1)
-    
+
     store.clearChat()
     expect(store.messages.length).toBe(0)
   })
@@ -74,7 +74,7 @@ describe('Chat Store', () => {
   const testResponse = async (input: string, assertions: (text: string) => void) => {
     const store = useChatStore()
     const promise = store.sendMessage(input)
-    
+
     // fast-forward the thinking timer
     await vi.runAllTimersAsync()
     await promise
@@ -222,7 +222,7 @@ describe('Chat Store', () => {
   it('covers statistics summary with empty breakdown list', async () => {
     const activitiesStore = useActivitiesStore()
     activitiesStore.addActivity('2026-06-20', 'transport', 'Car (Petrol)', 10, 'km', 1.92)
-    
+
     const originalBreakdown = activitiesStore.getCategoryBreakdown
     activitiesStore.getCategoryBreakdown = () => []
 
@@ -251,7 +251,7 @@ describe('Chat Store', () => {
     const store = useChatStore()
     store.openChat()
     expect(store.messages.length).toBe(1)
-    
+
     // open again should not add a second welcome message
     store.openChat()
     expect(store.messages.length).toBe(1)

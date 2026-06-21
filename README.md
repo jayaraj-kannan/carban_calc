@@ -1,8 +1,8 @@
-# 🌱 carban Calc — Know Your CO₂ Footprint
+# 🌱 carbon Calc — Know Your CO₂ Footprint
 
 A modern, mobile-first web application to track your daily carbon footprint, understand CO₂ emissions, and take actionable steps to reduce your environmental impact. Built with Vue 3, Vuetify, and deployed on Google Cloud Run.
 
-🔗 **Live Demo**: [carban-calc-209413946616.asia-south1.run.app](https://carban-calc-209413946616.asia-south1.run.app)
+🔗 **Live Demo**: [carbon-calc-209413946616.asia-south1.run.app](https://carbon-calc-209413946616.asia-south1.run.app)
 
 ---
 
@@ -98,7 +98,7 @@ A modern, mobile-first web application to track your daily carbon footprint, und
 ## 📁 Project Structure
 
 ```
-carban_calc/
+carbon_calc/
 ├── index.html                  # HTML entry point with SEO meta tags
 ├── Dockerfile                  # Multi-stage Docker build (Node → Caddy)
 ├── Caddyfile                   # Caddy config for SPA routing
@@ -141,8 +141,8 @@ carban_calc/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/carban-calc.git
-cd carban-calc
+git clone https://github.com/your-username/carbon-calc.git
+cd carbon-calc
 
 # Install dependencies
 npm install
@@ -179,10 +179,10 @@ npm run test:coverage
 
 ```bash
 # Build the Docker image
-docker build -t carban-calc .
+docker build -t carbon-calc .
 
 # Run locally on port 8080
-docker run -p 8080:8080 carban-calc
+docker run -p 8080:8080 carbon-calc
 ```
 
 ## ☁️ Deploy to Google Cloud Run
@@ -192,7 +192,7 @@ docker run -p 8080:8080 carban-calc
 gcloud auth login
 
 # Deploy from source (builds in the cloud)
-gcloud run deploy carban-calc \
+gcloud run deploy carbon-calc \
   --source . \
   --region asia-south1 \
   --allow-unauthenticated \

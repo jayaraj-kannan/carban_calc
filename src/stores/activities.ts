@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
+import { activitiesApi, type ApiActivity } from '@/api/client'
 
 export interface Activity {
   id: string
@@ -98,11 +99,41 @@ export const CATEGORIES: CategoryInfo[] = [
   },
 ]
 
+// ─── Helper: convert API shape → internal Activity shape ─────────────────────
+function fromApi(a: ApiActivity): Activity {
+  return {
+    id: a.id,
+    date: a.date,
+    category: a.category as ActivityCategory,
+    name: a.name,
+    quantity: a.quantity,
+    unit: a.unit,
+    co2Kg: a.co2_kg,
+    timestamp: a.timestamp,
+  }
+}
+
 export const useActivitiesStore = defineStore('activities', () => {
   const storedActivities = useLocalStorage<Activity[]>('carbontrack-activities', [])
   const activities = ref<Activity[]>(storedActivities.value)
+  const syncing = ref(false)
+  const apiAvailable = ref(true)
 
-  function addActivity(
+  // ── Sync from server on first load ──────────────────────────────────────────
+  async function syncFromServer() {
+    try {
+      const remote = await activitiesApi.list()
+      const mapped = remote.map(fromApi)
+      activities.value = mapped
+      storedActivities.value = mapped
+    } catch {
+      apiAvailable.value = false
+      // Keep local data
+    }
+  }
+
+  // ── Add Activity ─────────────────────────────────────────────────────────────
+  async function addActivity(
     date: string,
     category: ActivityCategory,
     name: string,
@@ -110,6 +141,21 @@ export const useActivitiesStore = defineStore('activities', () => {
     unit: string,
     co2Kg: number
   ) {
+    const co2 = Math.round(co2Kg * 100) / 100
+
+    if (apiAvailable.value) {
+      try {
+        const remote = await activitiesApi.add({ date, category, name, quantity, unit, co2_kg: co2 })
+        const activity = fromApi(remote)
+        activities.value.push(activity)
+        storedActivities.value = [...activities.value]
+        return
+      } catch {
+        apiAvailable.value = false
+      }
+    }
+
+    // Offline fallback
     const activity: Activity = {
       id: crypto.randomUUID(),
       date,
@@ -117,18 +163,23 @@ export const useActivitiesStore = defineStore('activities', () => {
       name,
       quantity,
       unit,
-      co2Kg: Math.round(co2Kg * 100) / 100,
+      co2Kg: co2,
       timestamp: Date.now(),
     }
     activities.value.push(activity)
     storedActivities.value = [...activities.value]
   }
 
-  function removeActivity(id: string) {
+  // ── Remove Activity ──────────────────────────────────────────────────────────
+  async function removeActivity(id: string) {
+    if (apiAvailable.value) {
+      try { await activitiesApi.delete(id) } catch { apiAvailable.value = false }
+    }
     activities.value = activities.value.filter(a => a.id !== id)
     storedActivities.value = [...activities.value]
   }
 
+  // ── Queries (same API as before – no changes needed in pages) ────────────────
   function getByDate(date: string): Activity[] {
     return activities.value.filter(a => a.date === date)
   }
@@ -216,6 +267,9 @@ export const useActivitiesStore = defineStore('activities', () => {
 
   return {
     activities,
+    syncing,
+    apiAvailable,
+    syncFromServer,
     addActivity,
     removeActivity,
     getByDate,

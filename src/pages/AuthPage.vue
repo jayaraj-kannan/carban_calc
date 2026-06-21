@@ -18,7 +18,7 @@
           <v-avatar size="72" color="primary" class="mb-4 logo-avatar">
             <v-icon size="40" color="white">mdi-leaf</v-icon>
           </v-avatar>
-          <h1 class="text-h5 font-heading font-bold gradient-text mb-1">carban Calc</h1>
+          <h1 class="text-h5 font-heading font-bold gradient-text mb-1">carbon Calc</h1>
           <p class="text-body-2 opacity-60">Know your CO₂ footprint</p>
         </div>
         <div class="pr-2 pl-2">

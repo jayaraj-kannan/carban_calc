@@ -148,7 +148,7 @@
 
       <!-- App Info -->
       <div class="text-center mb-4">
-        <div class="text-caption opacity-30">carban Calc v1.0</div>
+        <div class="text-caption opacity-30">carbon Calc v1.0</div>
         <div class="text-caption opacity-20">Made with 💚 for the planet</div>
       </div>
     </v-container>
